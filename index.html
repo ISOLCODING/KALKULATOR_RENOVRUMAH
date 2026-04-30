@@ -440,24 +440,34 @@
 
     <!-- Pelunasan dipercepat -->
     <div class="pelunasan-box" id="pelunasanBox">
-      <div class="pelunasan-title">⚡ Simulasi Pelunasan Dipercepat <span style="font-size:10px; font-weight:normal; color:#888; margin-left:8px;" id="pelunasanWarning"></span></div>
+      <div class="pelunasan-header">
+        <div class="pelunasan-badge">⚡ Simulasi</div>
+        <h3 class="adb-title" style="margin-bottom:2px">Pelunasan Dipercepat</h3>
+        <p class="donut-sub" id="pelunasanWarning" style="font-size:10px; margin-bottom:15px">Optimalkan angsuran & sisa tenor</p>
+      </div>
+
       <div class="pelunasan-grid">
-        <div class="form-group" style="margin:0">
-          <label style="font-size:10px;margin-bottom:5px;display:block">Bayar Ekstra / Bln (Rp)</label>
+        <div class="form-group">
+          <label>Bayar Ekstra / Bulan</label>
           <div class="input-wrap">
             <span class="input-prefix">Rp</span>
-            <input type="text" id="extraPayment" value="0" inputmode="numeric" />
+            <input type="text" id="extraPayment" value="0" inputmode="numeric" class="currency-input" />
           </div>
         </div>
-        <div class="form-group" style="margin:0">
-          <label style="font-size:10px;margin-bottom:5px;display:block">Mulai Bulan ke-</label>
+        <div class="form-group">
+          <label>Mulai Bulan Ke-</label>
           <div class="input-wrap">
             <input type="number" id="extraStartMonth" value="1" min="1" />
+            <span class="input-suffix">Bln</span>
           </div>
         </div>
       </div>
-      <button class="pel-btn" id="calcPelunasan">⚡ Hitung Penghematan</button>
-      <div class="pel-result" id="pelResult" style="margin-top:10px;display:none"></div>
+      
+      <button class="pel-btn" id="calcPelunasan">
+        <span>⚡</span> Hitung Penghematan
+      </button>
+      
+      <div class="pel-result" id="pelResult" style="display:none"></div>
     </div>
     
     <!-- Tenor Comparison -->

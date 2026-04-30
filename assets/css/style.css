@@ -484,6 +484,16 @@ input[type=number] {
   box-shadow:var(--shadow-sm);
 }
 .pelunasan-title{font-size:14px;font-weight:700;margin-bottom:14px;color:var(--accent3)}
+.pelunasan-header{border-bottom:1px solid var(--border);margin-bottom:20px;padding-bottom:10px}
+.pelunasan-badge{
+  display:inline-block;padding:2px 8px;background:var(--accent-dim);
+  color:var(--accent);font-size:10px;font-weight:800;border-radius:4px;margin-bottom:8px;
+}
+.input-suffix{
+  padding:0 12px;background:#f9fafb;border-left:1px solid var(--border);
+  color:var(--text-muted);font-size:12px;font-weight:600;
+  display:flex;align-items:center;
+}
 .pelunasan-grid{display:grid;grid-template-columns:1fr;gap:15px;margin-bottom:14px}
 .pel-btn{
   width:100%;padding:12px;
