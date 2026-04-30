@@ -1250,7 +1250,7 @@ function exportPDF() {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.text("KPR & Asset Management Division", 58, 21);
-  doc.text("Contact: report@edisuyitno.com | Internal Use Only", 58, 25);
+  doc.text("Contact: 082124515302 | Internal Use Only", 58, 25);
   
   doc.setDrawColor(0);
   doc.setLineWidth(1);
@@ -1430,6 +1430,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Main input listeners for live calculation
+  ['loanAmount', 'interestRate', 'tenure'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('input', calcLoan);
+  });
+
   // Quick Add Zeros
   document.querySelectorAll('.qa-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1459,6 +1465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pct = parseFloat(dpPctEl.value) || 0;
     dpRpEl.value = Math.round(amt * pct / 100).toLocaleString('id-ID');
     dpSlider.value = pct; updateSliderBg(dpSlider);
+    calcLoan();
   });
   dpRpEl.addEventListener('input', () => {
     const amt = raw(document.getElementById('loanAmount').value);
@@ -1467,6 +1474,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const pct = Math.min(90, Math.round(rp / amt * 100));
       dpPctEl.value = pct; dpSlider.value = pct; updateSliderBg(dpSlider);
     }
+    calcLoan();
   });
   dpSlider.addEventListener('input', () => {
     const amt = raw(document.getElementById('loanAmount').value);
@@ -1474,6 +1482,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dpPctEl.value = pct;
     dpRpEl.value = Math.round(amt * pct / 100).toLocaleString('id-ID');
     updateSliderBg(dpSlider);
+    calcLoan();
   });
 
   // Asset type toggle for detail inputs
@@ -1485,6 +1494,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const elHouse = document.getElementById('detailHouse');
       if(elCar) elCar.style.display = isCar ? 'block' : 'none';
       if(elHouse) elHouse.style.display = isCar ? 'none' : 'block';
+      calcLoan();
     });
   }
 

@@ -706,15 +706,22 @@
 <footer class="site-footer">
   <p>© 2026 KPR3D Simulator &nbsp;·&nbsp; Dibuat dengan ❤️ menggunakan Three.js & HTML5 Canvas</p>
   <p class="footer-disc">⚠️ Kalkulasi bersifat estimasi. Konsultasikan dengan bank untuk simulasi resmi.</p>
-  <!-- Libraries -->
-  <script src="assets/libs/three.min.js"></script>
+</footer>
+
+  <!-- Core Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   
+  <script type="importmap">
+    { "imports": { "three": "./assets/libs/three.module.min.js" } }
+  </script>
+
   <!-- Application Logic -->
-  <script src="assets/js/app.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
   <script src="assets/js/renovasi.js"></script>
-</footer>
 
 </body>
 </html>
