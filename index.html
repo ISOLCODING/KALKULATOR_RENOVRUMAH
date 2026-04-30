@@ -41,6 +41,22 @@
   
   <!-- Tailwind CSS for New Features -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#2563eb',
+          },
+          borderRadius: {
+            '3xl': '1.8rem',
+            '4xl': '2.4rem',
+            '5xl': '3rem',
+          }
+        }
+      }
+    }
+  </script>
   
   <!-- JSON-LD Schema.org for Google Ranking -->
   <script type="application/ld+json">
@@ -417,25 +433,43 @@
     <!-- Amortization toggle -->
     <button id="toggleAmort" class="toggle-btn">📊 Lihat Tabel Angsuran per Tahun</button>
     <div id="amortTable" class="amort-table hidden">
+      <div class="panel-header" style="margin-bottom:15px; border-bottom:1px solid var(--border); padding-bottom:10px">
+        <h3 class="panel-title" style="font-size:14px">📅 Jadwal Angsuran</h3>
+      </div>
+      
       <!-- Nama & Export -->
-      <div class="amort-filter" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
-        <div style="display:flex;align-items:center;gap:7px;flex:1;min-width:160px">
-          <label style="white-space:nowrap;font-size:11px">👤 Nama:</label>
-          <input type="text" id="exportName" placeholder="Nama Anda" style="flex:1;padding:6px 10px;background:#fff;border:1px solid var(--border);border-radius:6px;color:var(--text-primary);font-size:12px;font-family:inherit;" />
+      <div class="amort-filter" style="margin-bottom:15px">
+        <div class="form-group" style="flex:1; margin:0">
+          <label style="font-size:10px">Nama Nasabah</label>
+          <input type="text" id="exportName" placeholder="Contoh: Edisuyitno" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;" />
         </div>
-        <div style="display:flex;gap:6px">
-          <button id="exportExcel" class="export-btn excel-btn">⬇ Excel</button>
-          <button id="exportPdf" class="export-btn pdf-btn">📄 PDF</button>
+        <div class="form-group" style="margin:0">
+          <label style="font-size:10px">Filter Tahun</label>
+          <select id="yearFilter" style="width:100%; padding:8px; border:1px solid var(--border); border-radius:8px;">
+            <option value="all">Semua Tahun</option>
+          </select>
         </div>
       </div>
-      <div class="amort-filter">
-        <label for="yearFilter">Filter Tahun:</label>
-        <select id="yearFilter"><option value="all">Semua Tahun</option></select>
+
+      <div class="btn-group-responsive" style="display:flex; gap:10px; margin-bottom:15px">
+        <button id="exportExcel" class="export-btn excel-btn" style="flex:1">Excel</button>
+        <button id="exportPdf" class="export-btn pdf-btn" style="flex:1">PDF</button>
       </div>
-      <table>
-        <thead><tr><th>Bln</th><th>Angsuran</th><th>Pokok</th><th>Bunga</th><th>Sisa</th></tr></thead>
-        <tbody id="amortBody"></tbody>
-      </table>
+
+      <div class="table-responsive">
+        <table style="width:100%; font-size:12px">
+          <thead>
+            <tr>
+              <th>Bln</th>
+              <th>Angsuran</th>
+              <th>Pokok</th>
+              <th>Bunga</th>
+              <th>Sisa Pinjaman</th>
+            </tr>
+          </thead>
+          <tbody id="amortBody"></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- Pelunasan dipercepat -->
