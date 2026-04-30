@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isolcoding.github.io/KALKULATOR_RENOVRUMAH/sitemap.xml

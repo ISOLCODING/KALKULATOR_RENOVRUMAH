@@ -3,14 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator KPR 3D – Simulasi Kredit Interaktif</title>
-  <meta name="description" content="Simulasi KPR, KUR, dan Kredit Kendaraan interaktif dengan visualisasi 3D aset. Hitung angsuran, luas bangunan, luas tanah, dan dimensi rumah secara real‑time." />
+  <title>Kalkulator KPR 3D & Manajemen Renovasi Rumah Profesional | Edisuyitno Financial</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Simulasi KPR 3D interaktif dan manajemen renovasi rumah terbaik. Hitung angsuran, estimasi biaya renovasi, dan kelola proyek dengan laporan PDF profesional. Gratis, akurat, dan mudah digunakan untuk perencanaan keuangan properti Anda.">
+  <meta name="keywords" content="kalkulator kpr, manajemen renovasi, simulasi kpr 3d, hitung biaya renovasi, edisuyitno financial, laporan keuangan proyek rumah, aplikasi renovasi rumah, simulasi kredit rumah, kalkulator finansial">
+  <meta name="author" content="Edisuyitno Financial Services">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="Indonesian">
+  <meta name="geo.region" content="ID">
+  <meta name="geo.placename" content="Jakarta">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://isolcoding.github.io/KALKULATOR_RENOVRUMAH/">
+  <meta property="og:title" content="Kalkulator KPR 3D & Manajemen Renovasi Rumah Profesional">
+  <meta property="og:description" content="Simulasi KPR 3D interaktif dan manajemen renovasi rumah terbaik. Kelola anggaran renovasi Anda dengan laporan PDF profesional.">
+  <meta property="og:image" content="https://isolcoding.github.io/KALKULATOR_RENOVRUMAH/assets/favicon.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://isolcoding.github.io/KALKULATOR_RENOVRUMAH/">
+  <meta property="twitter:title" content="Kalkulator KPR 3D & Manajemen Renovasi Rumah Profesional">
+  <meta property="twitter:description" content="Simulasi KPR 3D interaktif dan manajemen renovasi rumah terbaik. Kelola anggaran renovasi Anda dengan laporan PDF profesional.">
+  <meta property="twitter:image" content="https://isolcoding.github.io/KALKULATOR_RENOVRUMAH/assets/favicon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
   
   <!-- Tailwind CSS for New Features -->
   <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- JSON-LD Schema.org for Google Ranking -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialApplication",
+    "name": "Kalkulator KPR 3D & Manajemen Renovasi",
+    "operatingSystem": "Web",
+    "applicationCategory": "FinanceApplication",
+    "description": "Aplikasi simulasi KPR 3D dan manajemen renovasi rumah dengan laporan PDF profesional.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Edisuyitno Financial Services",
+      "url": "https://isolcoding.github.io/KALKULATOR_RENOVRUMAH/"
+    }
+  }
+  </script>
+
   <script>
     tailwind.config = {
       theme: {
@@ -33,32 +85,20 @@
       box-shadow: 0 10px 20px -10px var(--accent);
     }
     @media print {
-      .no-print { display: none !important; }
-      .site-header, .hero, .nav-tabs-container { display: none !important; }
-      #content-renovasi { display: block !important; }
-      .tab-content { display: none; }
-      #content-renovasi.active { display: block; }
+        body { background: white !important; color: black !important; }
+        .no-print, #sidebar, #tab-nav, #dashboard-cards, #project-form, #expense-input-form, button, .delete-btn, .site-header, .hero, .nav-tabs-container { display: none !important; }
+        .print-only { display: block !important; }
+        #renov-content { padding: 0 !important; margin: 0 !important; width: 100% !important; }
+        #expenseSection { box-shadow: none !important; border: 1px solid #eee !important; width: 100% !important; }
+        table { width: 100% !important; border-collapse: collapse !important; }
+        th, td { border-bottom: 1px solid #eee !important; padding: 12px !important; }
+        .bg-brand { background-color: #3b82f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
+    .print-only { display: none; }
   </style>
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-    <style>
-        @media print {
-            body { background: white !important; color: black !important; }
-            .no-print, #sidebar, #tab-nav, #dashboard-cards, #project-form, #expense-input-form, button, .delete-btn { display: none !important; }
-            .print-only { display: block !important; }
-            #renov-content { padding: 0 !important; margin: 0 !important; width: 100% !important; }
-            #expenseSection { box-shadow: none !important; border: 1px solid #eee !important; width: 100% !important; }
-            table { width: 100% !important; border-collapse: collapse !important; }
-            th, td { border-bottom: 1px solid #eee !important; padding: 12px !important; }
-            .bg-brand { background-color: #3b82f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        }
-        .print-only { display: none; }
-    </style>
 </head>
 <body>
 
@@ -666,13 +706,15 @@
 <footer class="site-footer">
   <p>© 2026 KPR3D Simulator &nbsp;·&nbsp; Dibuat dengan ❤️ menggunakan Three.js & HTML5 Canvas</p>
   <p class="footer-disc">⚠️ Kalkulasi bersifat estimasi. Konsultasikan dengan bank untuk simulasi resmi.</p>
+  <!-- Libraries -->
+  <script src="assets/libs/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- Application Logic -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/renovasi.js"></script>
 </footer>
 
-<script type="importmap">
-  { "imports": { "three": "./three.module.min.js" } }
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script type="module" src="app.js"></script>
-<script src="renovasi.js"></script>
 </body>
 </html>
