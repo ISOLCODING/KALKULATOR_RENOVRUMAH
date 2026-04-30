@@ -454,7 +454,7 @@ window.preparePrint = () => {
         doc.text("Disiapkan oleh,", 14, finalY);
         doc.text("Pemeriksa Keuangan", 14, finalY + 5);
         doc.line(14, finalY + 25, 60, finalY + 25);
-        doc.text("( Divisi Internal )", 14, finalY + 30);
+        doc.text("( Mulyani )", 14, finalY + 30);
 
         doc.text("Disetujui oleh,", 140, finalY);
         doc.text("Manajer Operasional", 140, finalY + 5);
