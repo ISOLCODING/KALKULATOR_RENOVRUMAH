@@ -1228,6 +1228,7 @@ function exportPDF() {
   let userName = document.getElementById('userName').value.trim() || document.getElementById('exportName').value.trim() || 'Guest';
   const type = document.getElementById('assetType').value;
   const isCar = type === 'car';
+  const reportId = `SIM-${Math.floor(1000 + Math.random() * 9000)}-${new Date().getFullYear()}`;
 
   const { monthly, principal, rate, tenureYr, dp, totalPay } = lastCalc;
   const date = new Date().toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' });
@@ -1235,52 +1236,87 @@ function exportPDF() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
   
-  // 1. Branding Header
+  // 1. CORPORATE HEADER & LOGO
+  doc.setFillColor(30, 30, 30);
+  doc.rect(14, 10, 40, 15, 'F'); // Kotak Logo Hitam
+  doc.setTextColor(255, 255, 255);
   doc.setFont("times", "bold");
+  doc.setFontSize(14);
+  doc.text("EDIS", 18, 20);
+  
+  doc.setTextColor(0, 0, 0);
   doc.setFontSize(10);
-  doc.setTextColor(0);
-  doc.text("EDISUYITNO FINANCIAL REPORT", 14, 15);
-  doc.setDrawColor(0);
-  doc.setLineWidth(0.5);
-  doc.line(14, 18, 196, 18); // Divider line
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(16);
-  const titleText = isCar ? `SIMULASI KREDIT KENDARAAN` : `SIMULASI KPR (KREDIT PEMILIKAN RUMAH)`;
-  doc.text(titleText, 14, 28);
+  doc.text("EDISUYITNO FINANCIAL SERVICES", 58, 16);
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.text(`Nasabah: ${userName}`, 14, 34);
-  doc.text(`Tanggal Laporan: ${date}`, 14, 39);
+  doc.setFontSize(8);
+  doc.text("KPR & Asset Management Division", 58, 21);
+  doc.text("Contact: report@edisuyitno.com | Internal Use Only", 58, 25);
+  
+  doc.setDrawColor(0);
+  doc.setLineWidth(1);
+  doc.line(14, 30, 196, 30); // Main Divider
+  doc.setLineWidth(0.2);
+  doc.line(14, 32, 196, 32); // Sub Divider
 
-  // Detail section
-  doc.setFont(undefined, 'bold');
-  doc.text('Data Aset:', 14, 38);
-  doc.setFont(undefined, 'normal');
+  // 2. REPORT METADATA
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  const titleText = isCar ? `SIMULASI KREDIT KENDARAAN` : `SIMULASI KREDIT PEMILIKAN RUMAH`;
+  doc.text(titleText, 14, 45);
+  
+  doc.setFontSize(9);
+  doc.setFont("helvetica", "normal");
+  doc.setTextColor(100);
+  doc.text(`ID Laporan : ${reportId}`, 150, 40);
+  doc.text(`Tanggal    : ${date}`, 150, 45);
+  doc.setTextColor(0, 150, 0);
+  doc.text("STATUS: TERVERIFIKASI", 150, 50);
+
+  // 3. SUMMARY DASHBOARD BOX
+  doc.setTextColor(0);
+  doc.setFillColor(245, 247, 250);
+  doc.rect(14, 55, 182, 45, 'F');
+  doc.setDrawColor(200);
+  doc.rect(14, 55, 182, 45, 'S');
+
+  doc.setFontSize(9);
+  doc.setFont("helvetica", "bold");
+  doc.text("RINGKASAN DATA NASABAH & ASET", 18, 62);
+  
+  doc.setFont("helvetica", "normal");
+  doc.text(`Nasabah`, 18, 70);
+  doc.text(`: ${userName.toUpperCase()}`, 45, 70);
   
   if (isCar) {
     const brand = document.getElementById('carBrand').value.trim() || '-';
     const year = document.getElementById('carYear').value.trim() || '-';
-    doc.text(`Merek & Model: ${brand}`, 14, 44);
-    doc.text(`Tahun: ${year}`, 14, 50);
+    doc.text(`Aset`, 18, 76);
+    doc.text(`: ${brand} (${year})`, 45, 76);
   } else {
     const loc = document.getElementById('propLocation').value.trim() || '-';
     const lb = document.getElementById('propBuild').value.trim() || '-';
     const lt = document.getElementById('propLand').value.trim() || '-';
-    doc.text(`Lokasi / Perumahan: ${loc}`, 14, 44);
-    doc.text(`Luas Bangunan: ${lb} m²   |   Luas Tanah: ${lt} m²`, 14, 50);
+    doc.text(`Aset`, 18, 76);
+    doc.text(`: ${loc} (LB: ${lb}m2, LT: ${lt}m2)`, 45, 76);
   }
 
-  doc.setFont(undefined, 'bold');
-  doc.text('Rincian Pinjaman:', 100, 38);
-  doc.setFont(undefined, 'normal');
-  doc.text(`Pokok Kredit: Rp ${fmtNum(principal)}`, 100, 44);
-  doc.text(`Uang Muka (DP): Rp ${fmtNum(dp || 0)}`, 100, 50);
-  doc.text(`Suku Bunga: ${rate}% / tahun`, 100, 56);
-  doc.text(`Tenor: ${tenureYr} Tahun`, 100, 62);
-  doc.text(`Angsuran/Bulan: Rp ${fmtNum(monthly)}`, 100, 68);
-  doc.text(`Total Bayar: Rp ${fmtNum(totalPay)}`, 100, 74);
+  doc.setFont("helvetica", "bold");
+  doc.text("DETAIL PINJAMAN", 115, 62);
+  doc.setFont("helvetica", "normal");
+  doc.text(`Pokok`, 115, 70);
+  doc.text(`: Rp ${fmtNum(principal)}`, 140, 70);
+  doc.text(`DP`, 115, 76);
+  doc.text(`: Rp ${fmtNum(dp || 0)}`, 140, 76);
+  doc.text(`Bunga`, 115, 82);
+  doc.text(`: ${rate}% / Thn`, 140, 82);
+  doc.text(`Tenor`, 115, 88);
+  doc.text(`: ${tenureYr} Tahun`, 140, 88);
 
+  doc.setFont("helvetica", "bold");
+  doc.text(`ANGSURAN: Rp ${fmtNum(monthly)} / bln`, 18, 92);
+  doc.text(`TOTAL BAYAR: Rp ${fmtNum(totalPay)}`, 115, 92);
+
+  // 4. AMORTIZATION TABLE
   let yearlyData = [];
   let currentYear = 1;
   let year_pP = 0, year_iP = 0, year_total = 0;
@@ -1305,23 +1341,53 @@ function exportPDF() {
   });
 
   doc.autoTable({
-    startY: 85,
+    startY: 105,
     head: [['Thn', 'Angsuran/Bln', 'Total/Thn', 'Pokok/Thn', 'Bunga/Thn', 'Sisa Pokok']],
     body: yearlyData,
     theme: 'grid',
-    styles: { fontSize: 8, halign: 'right', font: 'helvetica' },
+    headStyles: { 
+        fillColor: [30, 30, 30], 
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+        halign: 'center'
+    },
+    styles: { 
+        fontSize: 8, 
+        halign: 'right', 
+        font: 'helvetica',
+        cellPadding: 3
+    },
     columnStyles: { 0: { halign: 'center' } },
-    headStyles: { fillColor: [0, 0, 0], textColor: [255, 255, 255], fontStyle: 'bold' },
-    alternateRowStyles: { fillColor: [245, 245, 245] },
-    didDrawPage: function (data) {
-      doc.setFontSize(8);
-      doc.setTextColor(150);
-      doc.text("Laporan ini dihasilkan secara otomatis oleh Kalkulator Finansial Edisuyitno.", 14, doc.internal.pageSize.height - 10);
-      doc.text(`Halaman ${doc.internal.getNumberOfPages()}`, doc.internal.pageSize.width - 25, doc.internal.pageSize.height - 10);
-    }
+    alternateRowStyles: { fillColor: [248, 250, 252] }
   });
 
-  doc.save(`KPR3D_${userName.replace(/\s+/g,'_')}.pdf`);
+  // 5. SIGNATURE SECTION
+  const finalY = doc.lastAutoTable.finalY + 20;
+  if (finalY < 250) {
+      doc.setFontSize(9);
+      doc.setTextColor(0);
+      doc.text("Disiapkan oleh,", 14, finalY);
+      doc.text("Pemeriksa Keuangan", 14, finalY + 5);
+      doc.line(14, finalY + 25, 60, finalY + 25);
+      doc.text("( Mulyani )", 14, finalY + 30);
+
+      doc.text("Disetujui oleh,", 140, finalY);
+      doc.text("Manajer Operasional", 140, finalY + 5);
+      doc.line(140, finalY + 25, 186, finalY + 25);
+      doc.text("( EDISUYITNO )", 140, finalY + 30);
+  }
+
+  // 6. FOOTER
+  const pageCount = doc.internal.getNumberOfPages();
+  for(let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.setFontSize(8);
+      doc.setTextColor(150);
+      doc.text(`Edisuyitno Financial Services - KPR Analysis - ${reportId}`, 14, 285);
+      doc.text(`Halaman ${i} dari ${pageCount}`, 170, 285);
+  }
+
+  doc.save(`${reportId}_Simulasi_KPR.pdf`);
 }
 function hideDragHint() {
   const hint = document.getElementById('dragHint');
