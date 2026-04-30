@@ -432,7 +432,7 @@ input[type=number] {
   border-radius:var(--r-md);padding:20px;margin-bottom:20px;
 }
 .adb-title{font-size:13px;font-weight:700;margin-bottom:14px;color:var(--text-primary)}
-.adb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adb-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .adb-item{
   background:#fff;border:1px solid var(--border);
   border-radius:var(--r-sm);padding:10px 14px;box-shadow:var(--shadow-sm);
@@ -484,7 +484,7 @@ input[type=number] {
   box-shadow:var(--shadow-sm);
 }
 .pelunasan-title{font-size:14px;font-weight:700;margin-bottom:14px;color:var(--accent3)}
-.pelunasan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pelunasan-grid{display:grid;grid-template-columns:1fr;gap:15px;margin-bottom:14px}
 .pel-btn{
   width:100%;padding:12px;
   background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);
